@@ -10,7 +10,7 @@ const LANGUAGES = [
     'en' => 'English',
 ];
 
-function common_header(string $description): void {
+function common_header(string $description, array $bodyClasses = []): void {
     global $MYSITE;
 
     $meta_image_path = \htmlspecialchars(
@@ -18,8 +18,8 @@ function common_header(string $description): void {
     $meta_description = \htmlspecialchars($description);
 
     \site_header("PHP 8.5 Release Announcement", [
-        'current' => 'php8',
-        'css' => ['php8.css'],
+        'current' => 'php8-5',
+        'css' => ['php8-5.css'],
         'meta_tags' => <<<META
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:site" content="@official_php" />

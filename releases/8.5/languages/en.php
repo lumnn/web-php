@@ -3,9 +3,9 @@
 return [
     'common_header' => 'PHP 8.5 is a major update of the PHP language. It contains many new features, such as Pipe operator, Final Property Promotion, Attributes on Constants, performance improvements, bug fixes, and general cleanup.',
     'documentation' => 'Doc',
-    'main_title' => 'Released!',
-    'main_subtitle' => 'PHP 8.5 is a major update of the PHP language.<br class="display-none-md"> It contains many new features, such as Pipe operator, Final Property Promotion, Attributes on Constants, performance improvements, bug fixes, and general cleanup.',
-    'upgrade_now' => 'Upgrade to PHP 8.5 now!',
+    'main_title' => 'Major Update Released!',
+    'upgrade_now' => 'Upgrade Now',
+    'read_more_features' => 'Discover All Changes',
 
     'pipe_operator_title' => 'Pipe operator',
     'url_parsing_api_title' => 'Add RFC 3986 and WHATWG URL compliant API',

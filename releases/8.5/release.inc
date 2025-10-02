@@ -16,26 +16,72 @@ include_once __DIR__ . '/common.php';
 common_header(message('common_header', $lang));
 
 ?>
-    <section class="php8-section php8-section_dark php8-section_header center">
+<section id="php8-main-section" class="php8-section php8-section_dark php8-section_header center">
+    <div class="layout-container">
         <div class="page-tools">
             <div class="change-language">
                 <?php language_chooser($lang); ?>
             </div>
         </div>
-        <div class="php8-section__content">
-            <div class="php8-logo">
-                <img src="/images/php8/logo_php8_5.svg" alt="PHP 8.5" height="126" width="343">
+
+        <div class="php8-logo">
+            <img src="/images/php8/logo_php8_5.svg" alt="PHP 8.5" height="126" width="343">
+        </div>
+        <div class="php8-title">
+            <?= message('main_title', $lang) ?>
+        </div>
+
+        <div class="php8-highlights">
+            <!-- <h2 class="php8-h2">Highlights</h2> -->
+
+            <div class="php8-highlight">
+                <div class="php8-highlight__icon"><span>🧑‍🔧</span></div>
+                <h3 class="php8-highlight__title"><code>|></code> Pipe Operator</h3>
+                <div class="php8-highlight__content">
+                    New operator to chain functions seamlessly. Just like in most languages
+                </div>
             </div>
-            <div class="php8-title"><?= message('main_title', $lang) ?></div>
-            <div class="php8-subtitle"><?= message('main_subtitle', $lang) ?></div>
-            <div class="php8-button-wrapper center">
-                <a class="php8-button php8-button_light" href="/downloads"><?= message('upgrade_now', $lang) ?></a>
+
+            <div class="php8-highlight">
+                <div class="php8-highlight__icon"><span>🧬</span></div>
+                <h3 class="php8-highlight__title">Clone with Properties</h3>
+                <div class="php8-highlight__content">
+                    Clone improvements to work with <code>readonly</code> properties
+                </div>
+            </div>
+
+            <div class="php8-highlight">
+                <div class="php8-highlight__icon"><span>📝</span></div>
+                <h3 class="php8-highlight__title">New Array Functions</h3>
+                <div class="php8-highlight__content">
+                    New <code>array_first()</code> and <code>array_last()</code> functions added for easier access
+                </div>
+            </div>
+
+            <div class="php8-highlight">
+                <div class="php8-highlight__icon"><span>🔗</span></div>
+                <h3 class="php8-highlight__title">New URL APIs</h3>
+                <div class="php8-highlight__content">
+                    Improved URL management with RFC 3986 and WHATWG URL compliant APIs
+                </div>
             </div>
         </div>
-    </section>
 
-    <section class="php8-section center">
-        <div class="php8-compare">
+        <div class="php8-button-wrapper center">
+            <a class="php8-button php8-button_light-primary" href="/downloads">
+                <?= message('upgrade_now', $lang) ?>
+            </a>
+
+            <a class="php8-button php8-button_light" href="#php8-changes">
+                <?= message('read_more_features', $lang) ?>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="php8-section center">
+    <div class="layout-container">
+        <div id="php8-changes" class="php8-compare">
             <h2 class="php8-h2" id="url_parsing_api">
                 <?= message('url_parsing_api_title', $lang) ?>
                 <a class="php8-rfc" href="https://wiki.php.net/rfc/url_parsing_api">RFC</a>
@@ -277,7 +323,8 @@ PHP
                 </div>
             </div>
             <div class="php8-compare__content">
-                New <code>CurlSharePersistentHandle</code> class, <code>curl_multi_get_handles()</code>, <code>curl_share_init_persistent()</code> functions are available.
+                New <code>CurlSharePersistentHandle</code> class, <code>curl_multi_get_handles()</code>,
+                <code>curl_share_init_persistent()</code> functions are available.
             </div>
         </div>
 
@@ -546,43 +593,66 @@ PHP
                 </div>
             </div>
         </div>
-    </section>
+</section>
 
-    <section class="php8-section center php8-section_light php8-columns">
+<section class="php8-section center php8-section_light php8-columns">
+    <div class="layout-container">
         <div class="php8-column">
-            <h2 class="php8-h2" id="other_new_things"><?= message('new_classes_title', $lang) ?></h2>
+            <h2 class="php8-h2" id="other_new_things">
+                <?= message('new_classes_title', $lang) ?>
+            </h2>
             <div class="php8-compare__content php8-compare__content--block">
                 <ul>
                     <li>New <code>#[\DelayedTargetValidation]</code> attribute is available</li>
-                    <li>New <code>get_error_handler()</code>, <code>get_exception_handler()</code> functions, and <code>Closure::getCurrent</code> method are available.</li>
-                    <li>New <code>Dom\Element::getElementsByClassName()</code> and <code>Dom\Element::insertAdjacentHTML()</code> methods are available.</li>
-                    <li>New <code>enchant_dict_remove_from_session()</code> and <code>enchant_dict_remove()</code> functions are available.</li>
+                    <li>New <code>get_error_handler()</code>, <code>get_exception_handler()</code> functions, and
+                        <code>Closure::getCurrent</code> method are available.
+                    </li>
+                    <li>New <code>Dom\Element::getElementsByClassName()</code> and
+                        <code>Dom\Element::insertAdjacentHTML()</code> methods are available.
+                    </li>
+                    <li>New <code>enchant_dict_remove_from_session()</code> and <code>enchant_dict_remove()</code>
+                        functions
+                        are available.</li>
                     <li>New <code>grapheme_levenshtein()</code> function is available.</li>
                     <li>New <code>opcache_is_script_cached_in_file_cache()</code> function is available.</li>
-                    <li>New <code>ReflectionConstant::getFileName()</code>, <code>ReflectionConstant::getExtension()</code>, <code>ReflectionConstant::getExtensionName()</code>, <code>ReflectionConstant::getAttributes()</code>, and <code>ReflectionProperty::getMangledName()</code> methods are available.</li>
+                    <li>New <code>ReflectionConstant::getFileName()</code>,
+                        <code>ReflectionConstant::getExtension()</code>,
+                        <code>ReflectionConstant::getExtensionName()</code>,
+                        <code>ReflectionConstant::getAttributes()</code>, and
+                        <code>ReflectionProperty::getMangledName()</code> methods are available.
+                    </li>
                 </ul>
             </div>
         </div>
 
         <div class="php8-column">
-            <h2 class="php8-h2" id="deprecations_and_bc_breaks"><?= message('bc_title', $lang) ?></h2>
+            <h2 class="php8-h2" id="deprecations_and_bc_breaks">
+                <?= message('bc_title', $lang) ?>
+            </h2>
             <div class="php8-compare__content">
                 <ul>
 
                 </ul>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <section class="php8-section php8-section_dark php8-section_footer php8-footer">
-        <div class="php8-section__content">
-            <h2 class="php8-h2 center"><?= message('footer_title', $lang) ?></h2>
-            <div class="php8-button-wrapper center">
-                <a class="php8-button php8-button_light" href="/downloads"><?= message('upgrade_now', $lang) ?></a>
-            </div>
-            <div class="php8-footer__content"><?= message('footer_description', $lang) ?></div>
+<section class="php8-section php8-section_dark php8-section_footer php8-footer">
+    <div class="php8-section__content">
+        <h2 class="php8-h2 center">
+            <?= message('footer_title', $lang) ?>
+        </h2>
+        <div class="php8-button-wrapper center">
+            <a class="php8-button php8-button_light" href="/downloads">
+                <?= message('upgrade_now', $lang) ?>
+            </a>
         </div>
-    </section>
+        <div class="php8-footer__content">
+            <?= message('footer_description', $lang) ?>
+        </div>
+    </div>
+</section>
 
 <?php
 
