@@ -34,46 +34,46 @@ common_header(message('common_header', $lang));
         <div class="php8-highlights">
             <!-- <h2 class="php8-h2">Highlights</h2> -->
 
-            <div class="php8-highlight">
+            <a href="#pipe_operator" class="php8-highlight">
                 <div class="php8-highlight__icon"><span>🧑‍🔧</span></div>
                 <h3 class="php8-highlight__title"><code>|></code> Pipe Operator</h3>
                 <div class="php8-highlight__content">
-                    New operator to chain functions seamlessly. Just like in most languages
+                    New operator to chain functions seamlessly. Just like in other languages
                 </div>
-            </div>
+            </a>
 
-            <div class="php8-highlight">
-                <div class="php8-highlight__icon"><span>🧬</span></div>
-                <h3 class="php8-highlight__title">Clone with Properties</h3>
-                <div class="php8-highlight__content">
-                    Clone improvements to work with <code>readonly</code> properties
-                </div>
-            </div>
-
-            <div class="php8-highlight">
-                <div class="php8-highlight__icon"><span>📝</span></div>
-                <h3 class="php8-highlight__title">New Array Functions</h3>
-                <div class="php8-highlight__content">
-                    New <code>array_first()</code> and <code>array_last()</code> functions added for easier access
-                </div>
-            </div>
-
-            <div class="php8-highlight">
+            <a href="#url_parsing_api" class="php8-highlight">
                 <div class="php8-highlight__icon"><span>🔗</span></div>
                 <h3 class="php8-highlight__title">New URL APIs</h3>
                 <div class="php8-highlight__content">
                     Improved URL management with RFC 3986 and WHATWG URL compliant APIs
                 </div>
-            </div>
+            </a>
+
+            <a href="#clone_with" class="php8-highlight">
+                <div class="php8-highlight__icon"><span>🧬</span></div>
+                <h3 class="php8-highlight__title">Clone with Properties</h3>
+                <div class="php8-highlight__content">
+                    Clone improvements to work with <code>readonly</code> properties
+                </div>
+            </a>
+
+            <a href="#array_first_last" class="php8-highlight">
+                <div class="php8-highlight__icon"><span>📝</span></div>
+                <h3 class="php8-highlight__title">New Array Functions</h3>
+                <div class="php8-highlight__content">
+                    New <code>array_first()</code> and <code>array_last()</code> functions added for easier access
+                </div>
+            </a>
         </div>
 
         <div class="php8-button-wrapper center">
-            <a class="php8-button php8-button_light-primary" href="/downloads">
-                <?= message('upgrade_now', $lang) ?>
-            </a>
-
             <a class="php8-button php8-button_light" href="#php8-changes">
                 <?= message('read_more_features', $lang) ?>
+            </a>
+
+            <a class="php8-button php8-button_light-primary" href="/downloads">
+                <?= message('upgrade_now', $lang) ?>
             </a>
         </div>
     </div>
@@ -81,6 +81,51 @@ common_header(message('common_header', $lang));
 
 <section class="php8-section center">
     <div class="layout-container">
+        <div class="php8-compare">
+            <h2 class="php8-h2" id="pipe_operator">
+                <?= message('pipe_operator_title', $lang) ?>
+                <a class="php8-rfc" href="https://wiki.php.net/rfc/pipe-operator-v3">RFC</a>
+            </h2>
+            <div class="php8-compare__main">
+                <div class="php8-compare__block example-contents">
+                    <div class="php8-compare__label">PHP &lt; 8.5</div>
+                    <div class="php8-code phpcode">
+                        <?php highlight_php_trimmed(
+                            <<<'PHP'
+$input = ' Some kind of string. ';
+
+$output = strtolower(
+    str_replace(['.', '/', '…'], '',
+        str_replace(' ', '-',
+            trim($input)
+        )
+    )
+);
+PHP
+
+                        ); ?>
+                    </div>
+                </div>
+                <div class="php8-compare__arrow"></div>
+                <div class="php8-compare__block example-contents" style="display: table;">
+                    <div class="php8-compare__label php8-compare__label_new">PHP 8.5</div>
+                    <div class="php8-code phpcode" style="display: table-cell;">
+                        <?php highlight_php_trimmed(
+                            <<<'PHP'
+$input = ' Some kind of string. ';
+
+$output = $input
+    |> trim(...)
+    |> (fn (string $string) => str_replace(' ', '-', $string))
+    |> (fn (string $string) => str_replace(['.', '/', '…'], '', $string))
+    |> strtolower(...);
+PHP
+                        ); ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <div id="php8-changes" class="php8-compare">
             <h2 class="php8-h2" id="url_parsing_api">
                 <?= message('url_parsing_api_title', $lang) ?>
@@ -168,51 +213,6 @@ class PhpVersion {
 }
 
 var_dump(new PhpVersion()->withVersion('PHP 8.5'));
-PHP
-                        ); ?>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="php8-compare">
-            <h2 class="php8-h2" id="pipe_operator">
-                <?= message('pipe_operator_title', $lang) ?>
-                <a class="php8-rfc" href="https://wiki.php.net/rfc/pipe-operator-v3">RFC</a>
-            </h2>
-            <div class="php8-compare__main">
-                <div class="php8-compare__block example-contents">
-                    <div class="php8-compare__label">PHP &lt; 8.5</div>
-                    <div class="php8-code phpcode">
-                        <?php highlight_php_trimmed(
-                            <<<'PHP'
-$input = ' Some kind of string. ';
-
-$output = strtolower(
-    str_replace(['.', '/', '…'], '',
-        str_replace(' ', '-',
-            trim($input)
-        )
-    )
-);
-PHP
-
-                        ); ?>
-                    </div>
-                </div>
-                <div class="php8-compare__arrow"></div>
-                <div class="php8-compare__block example-contents" style="display: table;">
-                    <div class="php8-compare__label php8-compare__label_new">PHP 8.5</div>
-                    <div class="php8-code phpcode" style="display: table-cell;">
-                        <?php highlight_php_trimmed(
-                            <<<'PHP'
-$input = ' Some kind of string. ';
-
-$output = $input
-    |> trim(...)
-    |> (fn (string $string) => str_replace(' ', '-', $string))
-    |> (fn (string $string) => str_replace(['.', '/', '…'], '', $string))
-    |> strtolower(...);
 PHP
                         ); ?>
                     </div>

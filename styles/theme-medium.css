@@ -7,7 +7,7 @@
 
 html {
   background-color: var(--background-color);
-  background-image: url('/images/bg-texture-00.svg');
+  /*background-image: url('/images/bg-texture-00.svg');*/
   color: var(--background-text-color);
   scrollbar-color: hsl(0, 0%, 67%) transparent;
 }
